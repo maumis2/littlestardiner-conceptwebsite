@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Star Diner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FDFCF8; color: #1A1A1A; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        .bg-olive { background-color: #4A5D23; }
+        .text-olive { color: #4A5D23; }
+        .border-olive { border-color: #4A5D23; }
+        
+        .tab-active { border-bottom: 2px solid #4A5D23; color: #4A5D23; }
+        .menu-category { display: none; }
+        .menu-category.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#FDFCF8]/95 backdrop-blur-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl serif font-bold tracking-tight text-olive">Little Star Diner</a>
+            
+            <div class="hidden md:flex space-x-8 items-center text-xs uppercase tracking-widest font-semibold">
+                <a href="#about" class="hover:text-olive transition">The Story</a>
+                <a href="#menu" class="hover:text-olive transition">Menu</a>
+                <a href="#location" class="hover:text-olive transition">Visit</a>
+                <a href="https://resy.com/cities/bozeman-mt/venues/little-star-diner" target="_blank" class="bg-olive text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition shadow-md">Reservations</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-olive">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[90vh] flex items-center justify-center text-center text-white">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=1920" alt="Diner Interior" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+        
+        <div class="relative z-10 px-6 max-w-4xl">
+            <span class="text-xs uppercase tracking-[0.4em] mb-4 block font-semibold">Bozeman, Montana</span>
+            <h1 class="text-6xl md:text-8xl mb-6">Little Star Diner. Handmade. Seasonal. Local.</h1>
+            <p class="text-xl md:text-2xl font-light italic mb-10 opacity-90">"A modern take on the classic diner, fueled by our own family farm."</p>
+            <div class="flex flex-col md:row gap-4 justify-center">
+                <a href="#menu" class="bg-white text-olive px-10 py-4 font-bold uppercase tracking-widest text-xs hover:bg-gray-100 transition">View Daily Menu</a>
+                <a href="https://resy.com/cities/bozeman-mt/venues/little-star-diner" target="_blank" class="bg-olive text-white px-10 py-4 font-bold uppercase tracking-widest text-xs hover:bg-opacity-90 transition">Book a Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1">
+                <img src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&q=80&w=800" alt="Our Farm" class="rounded shadow-xl">
+            </div>
+            <div class="order-1 md:order-2">
+                <h2 class="text-olive uppercase tracking-widest text-sm font-bold mb-4">Star to Table</h2>
+                <h3 class="text-4xl md:text-5xl mb-6 serif">From our farm to your plate.</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Little Star Diner is a collaboration between chef Charles S. and Lauren K. We specialize in creative, seasonal wood-fired cooking. Much of our produce comes directly from our own <strong>Star To Table Farm</strong> just down the road.
+                </p>
+                <p class="text-gray-600 leading-relaxed mb-8">
+                    Our bread is baked fresh daily using organic Montana grains and a natural sourdough starter. We believe in food that is simple, honest, and incredibly fresh.
+                </p>
+                <div class="grid grid-cols-2 gap-6 border-t border-gray-100 pt-8">
+                    <div>
+                        <h4 class="font-bold text-olive">Handmade</h4>
+                        <p class="text-sm text-gray-500">Pasta, bread and pastries made from scratch daily.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-olive">Seasonal</h4>
+                        <p class="text-sm text-gray-500">Menu changes with the Montana harvest.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section (Functional Tabs) -->
+    <section id="menu" class="py-24 px-6 bg-[#F9F8F3]">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl mb-4 serif">The Menu</h2>
+                <p class="text-gray-500 italic text-lg text-olive">Sample items from our current rotation</p>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="flex justify-center space-x-8 mb-12 border-b border-gray-200 text-sm uppercase tracking-widest font-bold">
+                <button onclick="showMenu('breakfast')" id="tab-breakfast" class="pb-4 tab-active transition-all">Breakfast & Lunch</button>
+                <button onclick="showMenu('dinner')" id="tab-dinner" class="pb-4 text-gray-400 hover:text-olive transition-all">Dinner</button>
+            </div>
+
+            <!-- Breakfast/Lunch Menu -->
+            <div id="breakfast-menu" class="menu-category active space-y-12">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="flex justify-between border-b border-gray-100 pb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Sourdough Pancakes</h4>
+                            <p class="text-sm text-gray-500">Cultured butter, real maple syrup.</p>
+                        </div>
+                        <span class="text-olive font-bold">$14</span>
+                    </div>
+                    <div class="flex justify-between border-b border-gray-100 pb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Smoked Trout Toast</h4>
+                            <p class="text-sm text-gray-500">House sourdough, pickled onions, radish.</p>
+                        </div>
+                        <span class="text-olive font-bold">$16</span>
+                    </div>
+                    <div class="flex justify-between border-b border-gray-100 pb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Little Star Burger</h4>
+                            <p class="text-sm text-gray-500">Grass-fed beef, aged cheddar, brioche bun.</p>
+                        </div>
+                        <span class="text-olive font-bold">$18</span>
+                    </div>
+                    <div class="flex justify-between border-b border-gray-100 pb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Daily Pastry Selection</h4>
+                            <p class="text-sm text-gray-500">Baked fresh every morning.</p>
+                        </div>
+                        <span class="text-olive font-bold">MP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dinner Menu -->
+            <div id="dinner-menu" class="menu-category space-y-12">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="flex justify-between border-b border-gray-100 pb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Roasted Golden Beets</h4>
+                            <p class="text-sm text-gray-500">From our farm, whipped goat cheese, hazelnuts.</p>
+                        </div>
+                        <span class="text-olive font-bold">$15</span>
+                    </div>
+                    <div class="flex justify-between border-b border-gray-100 pb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">House Tagliatelle</h4>
+                            <p class="text-sm text-gray-500">Hand-cut pasta, seasonal mushrooms, herbs.</p>
+                        </div>
+                        <span class="text-olive font-bold">$26</span>
+                    </div>
+                    <div class="flex justify-between border-b border-gray-100 pb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Pan-Seared Walleye</h4>
+                            <p class="text-sm text-gray-500">Local fish, spring peas, lemon brown butter.</p>
+                        </div>
+                        <span class="text-olive font-bold">$32</span>
+                    </div>
+                    <div class="flex justify-between border-b border-gray-100 pb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Wood-Fired Roast Chicken</h4>
+                            <p class="text-sm text-gray-500">Roasted root vegetables, natural jus.</p>
+                        </div>
+                        <span class="text-olive font-bold">$28</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="mt-12 text-center text-sm text-gray-400 italic">* Menus change frequently based on farm availability.</p>
+        </div>
+    </section>
+
+    <!-- Location & Contact -->
+    <section id="location" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="h-[500px] w-full bg-gray-100 rounded-lg overflow-hidden shadow-inner">
+                    <!-- Google Maps Embed Real -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2786.134586617304!2d-111.0372338!3d45.6782564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5345446c659e6659%3A0xc49d95f87b328a30!2sLittle%20Star%20Diner!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="space-y-8">
+                    <h2 class="text-4xl serif">Visit Us</h2>
+                    <p class="text-gray-600">Located in the heart of Bozeman, Montana. We offer indoor seating and a beautiful rooftop deck during the warmer months.</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="text-xs uppercase tracking-widest font-bold text-olive">Location</h4>
+                            <p class="text-lg">548 E Babcock St, Bozeman, MT 59715</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs uppercase tracking-widest font-bold text-olive">Hours</h4>
+                            <p><strong>Dinner:</strong> Wed – Sun: 5:00 PM – 9:00 PM</p>
+                            <p><strong>Breakfast/Lunch:</strong> Thu – Sun: 8:00 AM – 1:30 PM</p>
+                            <p class="text-gray-400">Closed Mon & Tue</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs uppercase tracking-widest font-bold text-olive">Contact</h4>
+                            <p>(406) 551-2032</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Get Directions Functional Link -->
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=548+E+Babcock+St+Bozeman+MT+59715" 
+                       target="_blank" 
+                       class="inline-block bg-olive text-white px-8 py-3 font-bold uppercase tracking-widest text-xs hover:bg-opacity-90 transition">
+                        Get Directions
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1A1A1A] text-white py-16 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center border-b border-gray-800 pb-12">
+            <div class="text-center md:text-left mb-8 md:mb-0">
+                <h3 class="serif text-3xl font-bold mb-2">Little Star Diner</h3>
+                <p class="text-gray-400 text-sm italic">Preview redesign concept created for Little Star Diner by Maurício Soares.</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="https://www.instagram.com/littlestardiner/" target="_blank" class="hover:text-olive transition">Instagram</a>
+                <a href="https://resy.com/cities/bozeman-mt/venues/little-star-diner" target="_blank" class="hover:text-olive transition">Reservations</a>
+                <a href="mailto:info@littlestardiner.com" class="hover:text-olive transition">Contact</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row justify-between text-[10px] uppercase tracking-[0.3em] text-gray-500 text-center">
+            <p>© 2026 Little Star Diner. Built for Bozeman.</p>
+            <p class="mt-4 md:mt-0">Photography from the Star To Table archives.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Tabs Logic
+        function showMenu(category) {
+            // Reset categories
+            document.querySelectorAll('.menu-category').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('#menu button').forEach(el => el.classList.remove('tab-active', 'text-olive'));
+            document.querySelectorAll('#menu button').forEach(el => el.classList.add('text-gray-400'));
+
+            // Set active
+            document.getElementById(category + '-menu').classList.add('active');
+            document.getElementById('tab-' + category).classList.add('tab-active', 'text-olive');
+            document.getElementById('tab-' + category).classList.remove('text-gray-400');
+        }
+
+        // Mobile Menu Toggle (Simplified)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        mobileMenuBtn.addEventListener('click', () => {
+            const navItems = document.querySelector('.hidden.md\\:flex');
+            navItems.classList.toggle('hidden');
+            navItems.classList.toggle('flex-col');
+            navItems.classList.toggle('absolute');
+            navItems.classList.toggle('top-16');
+            navItems.classList.toggle('left-0');
+            navItems.classList.toggle('w-full');
+            navItems.classList.toggle('bg-white');
+            navItems.classList.toggle('p-6');
+            navItems.classList.toggle('space-y-4');
+        });
+    </script>
+</body>
+</html>
